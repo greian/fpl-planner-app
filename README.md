@@ -19,8 +19,8 @@ Appen sparar bara lag-ID, serveradress och planeringsval, och bara lokalt på en
 
 ## Kom igång på din egen dator
 
-1. Starta servern med Docker enligt server-repots README (`docker compose up -d --build` i fpl-planner-server).
-2. Installera [Node 22](https://nodejs.org/) och installera appen i den här mappen:
+1. Starta servern enligt server-repots README: `npm install` och sedan `npm run local` i fpl-planner-server. Låt den terminalen vara öppen.
+2. Installera appen i ett nytt terminalfönster, i den här mappen:
 
    ```bash
    npm install
