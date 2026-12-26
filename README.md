@@ -17,19 +17,27 @@ En React Native-app (Expo SDK 58, Expo Router) för att planera ditt Fantasy Pre
 
 Appen sparar bara lag-ID, serveradress och planeringsval, och bara lokalt på enheten (AsyncStorage). Den ber aldrig om FPL-lösenord.
 
-## Kom igång
+## Kom igång på din egen dator
 
-1. Starta servern (se server-repots README). Standardadressen är `http://localhost:3000`.
-2. Installera och starta appen:
+1. Starta servern med Docker enligt server-repots README (`docker compose up -d --build` i fpl-planner-server).
+2. Installera [Node 22](https://nodejs.org/) och installera appen i den här mappen:
 
    ```bash
    npm install
-   EXPO_PUBLIC_API_URL=http://192.168.1.20:3000 npx expo start
    ```
 
-3. Öppna appen i Expo Go på telefonen, eller tryck `w` för webben.
+3. Starta appen:
 
-På en telefon fungerar inte `localhost`. Ange datorns adress i nätverket, antingen i `EXPO_PUBLIC_API_URL` eller under Inställningar i appen. Android-emulatorn når datorn på `http://10.0.2.2:3000`.
+   ```bash
+   npx expo start
+   ```
+
+4. Installera **Expo Go** från App Store eller Google Play. Skanna QR-koden som visas i terminalen (iPhone: med kameran, Android: i Expo Go). Telefonen måste vara på samma wifi som datorn.
+5. I appen: ange ditt lag-ID. Gå sedan till Inställningar och ange serverns adress, alltså datorns adress i nätverket, till exempel `http://192.168.1.20:3000`.
+
+På datorn kan du också trycka `w` i terminalen för att öppna appen i webbläsaren. Där fungerar `http://localhost:3000` direkt.
+
+Vill du slippa ange adressen i appen kan du starta med `EXPO_PUBLIC_API_URL=http://192.168.1.20:3000 npx expo start` (Mac och Linux). Android-emulatorn når datorn på `http://10.0.2.2:3000`.
 
 ## Utveckling
 
