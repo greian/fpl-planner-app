@@ -2,6 +2,12 @@
 
 export type Position = 'GK' | 'DEF' | 'MID' | 'FWD';
 
+export type ChipName = 'wildcard' | 'freehit' | 'bboost' | '3xc';
+/** auto: the optimizer decides; off: not played; a number: played in that gameweek. */
+export type ChipSetting = 'auto' | 'off' | number;
+
+export interface ChipStatus { chip: ChipName; fromEvent: number; toEvent: number; usedIn: number | null }
+
 export interface Meta {
   dataUpdatedAt: string | null;
   runId: number | null;
@@ -23,6 +29,7 @@ export interface Entry {
   event: number; bank: number;
   players: { id: number; purchasePrice: number; sellingPrice: number; nowCost: number }[];
   chipsUsed: { name: string; event: number }[];
+  chips: ChipStatus[];
   notes: string[];
 }
 
@@ -35,6 +42,7 @@ export interface PlanGameweek {
   event: number; deadline: string;
   freeTransfersAvailable: number; hits: number; bankAfter: number;
   transfersOut: PlanPlayer[]; transfersIn: PlanPlayer[];
+  chip: ChipName | null;
   captain: PlanPlayer; viceCaptain: PlanPlayer;
   startingXI: PlanPlayer[]; bench: PlanPlayer[];
   expectedPoints: number;
@@ -45,6 +53,7 @@ export interface Plan {
   entry: { entryId: number; teamName: string; overallRank: number | null; squadFromEvent: number; bank: number } | null;
   status: string; solveMs: number; totalExpectedPoints: number;
   gameweeks: PlanGameweek[]; notes: string[]; cached: boolean;
+  chips: (ChipStatus & { setting: 'auto' | 'off' | 'forced' | null; forcedEvent?: number })[];
 }
 
 export interface PlanRequest {
@@ -58,4 +67,5 @@ export interface PlanRequest {
   maxHits?: number;
   rollGws: number[];
   playerMultipliers: Record<string, number>;
+  chips: Partial<Record<ChipName, ChipSetting>>;
 }

@@ -9,8 +9,9 @@ En React Native-app (Expo SDK 58, Expo Router) för att planera ditt Fantasy Pre
   - fria byten, gräns för minuspoäng och omgångar där du sparar bytet;
   - horisont och fokus (nu, balans eller långsikt);
   - spelare som är låsta eller uteslutna, och spelare med din egen justering;
+  - chips: Wildcard, Free Hit, Bench Boost och Triple Captain. Varje chip är Av, Auto (optimeraren väljer omgång) eller en vald omgång. Bara chips du har kvar visas;
   - max antal spelare per lag.
-- **Din plan**: byten per omgång, startelva på en plan med kapten och vice, bänkordning och förväntade poäng.
+- **Din plan**: chip och byten per omgång (vid Free Hit bara för den omgången), startelva på en plan med kapten och vice, bänkordning och förväntade poäng.
 - **Spelare**: sök och filtrera på position och pris. Tryck på en spelare för att låsa in, utesluta eller justera med −50 % till +100 %.
 - **Inställningar**: lag-ID och serveradress.
 

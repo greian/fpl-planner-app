@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { createApi, type Api } from './api';
-import type { Plan, Position } from './types';
+import type { ChipName, ChipSetting, Plan, Position } from './types';
 
 /** A player the user picked, kept with its name so lists render without a lookup. */
 export interface PickedPlayer { id: number; name: string; team: string; position: Position }
@@ -19,13 +19,15 @@ export interface Preferences {
   rollGws: number[];
   /** Your own belief per player id: factor 1.2 = 20 % more expected points than the model. */
   beliefs: Record<string, { player: PickedPlayer; factor: number }>;
+  /** Unset chips use the server default: auto if the chip expires within the plan. */
+  chips: Partial<Record<ChipName, ChipSetting>>;
 }
 
 export interface Settings { apiUrl: string; entryId: number | null; prefs: Preferences }
 
 const DEFAULT_API = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3000';
 export const defaultPrefs: Preferences = {
-  freeTransfers: 1, horizon: 6, decay: 0.9, locked: [], banned: [], teamMax: {}, rollGws: [], beliefs: {},
+  freeTransfers: 1, horizon: 6, decay: 0.9, locked: [], banned: [], teamMax: {}, rollGws: [], beliefs: {}, chips: {},
 };
 const KEY = 'fpl-planner/settings/v2';
 

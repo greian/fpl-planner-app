@@ -1,6 +1,7 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ChipsCard } from '@/components/ChipsCard';
 import { TeamIdForm } from '@/components/TeamIdForm';
 import { Button, Card, Chip, ErrorBox, Label, Loading, Segmented, Stepper, Title } from '@/components/ui';
 import { POS_LABEL } from '@/lib/labels';
@@ -47,6 +48,8 @@ export default function PlanScreen() {
       maxHits: p.maxHits,
       rollGws: p.rollGws.filter((e) => gws.includes(e)),
       playerMultipliers: Object.fromEntries(withBelief.map(([id, b]) => [id, b.factor])),
+      // A chip pinned to a gameweek outside the plan would be refused, so let the server decide then.
+      chips: Object.fromEntries(Object.entries(p.chips).filter(([, v]) => typeof v !== 'number' || gws.includes(v))),
     });
   };
 
@@ -81,6 +84,8 @@ export default function PlanScreen() {
         <Label hint="Hur mycket senare omgångar väger jämfört med nästa.">Fokus</Label>
         <Segmented options={DECAY} value={p.decay} onChange={(v) => updatePrefs({ decay: v })} />
       </Card>
+
+      {gws.length ? <ChipsCard gws={gws} /> : null}
 
       <Card>
         <Title>Dina spelare</Title>
