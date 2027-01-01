@@ -5,7 +5,7 @@ import { ChipsCard } from '@/components/ChipsCard';
 import { TeamIdForm } from '@/components/TeamIdForm';
 import { Button, Card, Chip, ErrorBox, Label, Loading, Segmented, Stepper, Title } from '@/components/ui';
 import { POS_LABEL } from '@/lib/labels';
-import { defaultPrefs, useSettings } from '@/lib/settings';
+import { defaultPrefs, madeFor, useSettings } from '@/lib/settings';
 import { colors, space } from '@/lib/theme';
 import type { PlanRequest } from '@/lib/types';
 
@@ -39,6 +39,7 @@ export default function PlanScreen() {
   const submit = () => {
     plan.mutate({
       entryId: settings.entryId!,
+      transfersMade: madeFor(p, first).map((t) => ({ out: t.out.id, in: t.in.id })),
       freeTransfers: p.freeTransfers,
       horizon: p.horizon,
       decay: p.decay,
@@ -57,7 +58,7 @@ export default function PlanScreen() {
     <ScrollView contentContainerStyle={s.page}>
       <Card>
         <Title>Byten</Title>
-        <Label hint="Syns i FPL-appen under Transfers. FPL visar det inte för andra appar.">Fria byten just nu</Label>
+        <Label hint={madeFor(p, first).length ? `Syns i FPL-appen under Transfers. Räkna bort de ${madeFor(p, first).length} byten du redan gjort.` : 'Syns i FPL-appen under Transfers. FPL visar det inte för andra appar.'}>Fria byten kvar</Label>
         <Stepper value={p.freeTransfers} onChange={(v) => updatePrefs({ freeTransfers: v })} min={0} max={5} />
         <View style={s.gap} />
         <Label hint="Varje extra byte kostar 4 poäng.">Minuspoäng</Label>

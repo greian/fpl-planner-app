@@ -58,6 +58,7 @@ export interface Plan {
 
 export interface PlanRequest {
   entryId: number;
+  transfersMade: { out: number; in: number }[];
   freeTransfers: number;
   horizon: number;
   decay: number;

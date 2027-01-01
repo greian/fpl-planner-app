@@ -1,7 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
 import { StyleSheet, Text, View } from 'react-native';
 import { Card, Chip, ErrorBox, Label, Loading, Segmented, Title } from './ui';
 import { CHIP_HELP, CHIP_LABEL } from '@/lib/labels';
+import { useEntry } from '@/lib/useEntry';
 import { useSettings } from '@/lib/settings';
 import { colors, space } from '@/lib/theme';
 import type { ChipName, ChipSetting, ChipStatus } from '@/lib/types';
@@ -10,9 +10,8 @@ type Mode = 'off' | 'auto' | 'pick';
 
 /** Chip settings for the planned gameweeks `gws`. */
 export function ChipsCard({ gws }: { gws: number[] }) {
-  const { settings, api, updatePrefs } = useSettings();
-  const entryId = settings.entryId!;
-  const entry = useQuery({ queryKey: ['entry', settings.apiUrl, entryId], queryFn: () => api.entry(entryId) });
+  const { settings, updatePrefs } = useSettings();
+  const entry = useEntry();
   const prefs = settings.prefs.chips;
   const last = gws.at(-1) ?? 0;
 

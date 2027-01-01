@@ -4,7 +4,7 @@ En React Native-app (Expo SDK 58, Expo Router) för att planera ditt Fantasy Pre
 
 ## Skärmar
 
-- **Mitt lag**: truppen med uppskattat försäljningspris och förväntade poäng i nästa omgång och över din horisont.
+- **Mitt lag**: truppen med uppskattat försäljningspris och förväntade poäng i nästa omgång och över din horisont. Byten du gjort inför nästa deadline läggs in under "Byten inför GW…" (FPL visar dem inte förrän deadline passerat) och tas bort av sig själva när FPL visar dem. Dra nedåt för att hämta laget på nytt.
 - **Planera**:
   - fria byten, gräns för minuspoäng och omgångar där du sparar bytet;
   - horisont och fokus (nu, balans eller långsikt);

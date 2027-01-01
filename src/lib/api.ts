@@ -6,6 +6,7 @@ export class ApiError extends Error {
 
 /** Swedish text for the errors the server returns. */
 function explain(status: number, body: { error?: string; message?: string } | null): string {
+  if (body?.error === 'transfers_made_invalid') return `Bytena du har angett under Mitt lag går inte ihop med truppen (${body.message}). Ta bort eller ändra dem.`;
   if (status === 404) return 'Hittade inget FPL-lag med det ID:t.';
   if (status === 503) return 'Servern har ingen data än. Försök igen om en stund.';
   if (status === 502) return 'FPL svarar inte just nu. Försök igen om en stund.';
@@ -43,7 +44,14 @@ export function createApi(baseUrl: string) {
       params.set('limit', String(q.limit ?? 50));
       return request<PlayerRow[]>(`/players?${params}`);
     },
-    entry: (id: number) => request<Entry>(`/entries/${id}`),
+    /** made: transfers since the deadline; fresh: skip the server's 10-minute cache. */
+    entry: (id: number, made: { out: number; in: number }[] = [], fresh = false) => {
+      const params = new URLSearchParams();
+      if (made.length) params.set('made', made.map((t) => `${t.out}-${t.in}`).join(','));
+      if (fresh) params.set('fresh', '1');
+      const qs = params.toString();
+      return request<Entry>(`/entries/${id}${qs ? `?${qs}` : ''}`);
+    },
     plan: (body: PlanRequest) => request<Plan>('/plan', { method: 'POST', body: JSON.stringify(body) }),
   };
 }

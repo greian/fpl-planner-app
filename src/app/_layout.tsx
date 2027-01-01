@@ -13,6 +13,7 @@ function Gate() {
     <Stack screenOptions={{ headerStyle: { backgroundColor: colors.pitch }, headerTintColor: '#fff', contentStyle: { backgroundColor: colors.bg } }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="plan-result" options={{ title: 'Din plan', headerBackTitle: 'Planera' }} />
+      <Stack.Screen name="made-transfer" options={{ title: 'Byte du gjort', headerBackTitle: 'Mitt lag', presentation: 'modal' }} />
     </Stack>
   );
 }

@@ -6,6 +6,9 @@ import type { ChipName, ChipSetting, Plan, Position } from './types';
 /** A player the user picked, kept with its name so lists render without a lookup. */
 export interface PickedPlayer { id: number; name: string; team: string; position: Position }
 
+/** A transfer made in the FPL app since the last deadline, which FPL does not publish until it passes. */
+export interface MadeTransfer { event: number; out: PickedPlayer; in: PickedPlayer }
+
 export interface Preferences {
   freeTransfers: number;
   horizon: number;
@@ -21,14 +24,20 @@ export interface Preferences {
   beliefs: Record<string, { player: PickedPlayer; factor: number }>;
   /** Unset chips use the server default: auto if the chip expires within the plan. */
   chips: Partial<Record<ChipName, ChipSetting>>;
+  /** Transfers already made for the next deadline. */
+  made: MadeTransfer[];
 }
 
 export interface Settings { apiUrl: string; entryId: number | null; prefs: Preferences }
 
 const DEFAULT_API = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3000';
 export const defaultPrefs: Preferences = {
-  freeTransfers: 1, horizon: 6, decay: 0.9, locked: [], banned: [], teamMax: {}, rollGws: [], beliefs: {}, chips: {},
+  freeTransfers: 1, horizon: 6, decay: 0.9, locked: [], banned: [], teamMax: {}, rollGws: [], beliefs: {}, chips: {}, made: [],
 };
+
+/** The made transfers that count: those for the coming deadline. */
+export const madeFor = (prefs: Preferences, nextEvent: number | undefined) =>
+  nextEvent ? prefs.made.filter((t) => t.event === nextEvent) : [];
 const KEY = 'fpl-planner/settings/v2';
 
 interface Ctx {
